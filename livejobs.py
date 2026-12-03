@@ -26,7 +26,7 @@ for flag, label in (("101020", "Approved LMIA"), ("101010", "LMIA requested")):
         if not arts: break
         old = 0
         for jid, b in arts:
-            f = lambda c: clean((re.search(r'(?s)<(?:li|span) class="%s">(.*?)</(?:li|span)>' % c, b) or [None, ""])[1])
+            f = lambda c: clean((re.search(r'(?s)<span class="%s">(.*?)</span>' % c, b) if c == "noctitle" else re.search(r'(?s)<li class="%s">(.*?)</li>' % c, b) or [None, ""])[1] if (re.search(r'(?s)<span class="%s">(.*?)</span>' % c, b) if c == "noctitle" else re.search(r'(?s)<li class="%s">(.*?)</li>' % c, b)) else "")
             try:
                 d = datetime.datetime.strptime(f("date"), "%B %d, %Y").date()
             except ValueError:
