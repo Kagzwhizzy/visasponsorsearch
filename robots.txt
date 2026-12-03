@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://visasponsorsearch.com/sitemap.xml
