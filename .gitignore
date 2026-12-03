@@ -1,2 +1,13 @@
 __pycache__/
 *.pyc
+payments_config.txt
+dist/
+.wrangler/
+
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+payments_config.txt
+dist/
+node_modules/
