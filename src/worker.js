@@ -82,6 +82,8 @@ async function api(req, env, url) {
     return J({ ok: true });
   }
 
+  if (path === "/api/pp-health") { try { return J({ ok: !!(await paypalToken(env)) }); } catch { return J({ ok: false }); } }
+
   if (path === "/api/check") return J({ product: await readToken(env, url.searchParams.get("t")) });
 
   if (path === "/api/subscribe" && req.method === "POST") {
