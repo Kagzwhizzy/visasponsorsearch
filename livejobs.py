@@ -1,6 +1,6 @@
 """Live sponsored jobs: Canada Job Bank ads flagged 'LMIA requested' / 'Approved LMIA' and open to international
 candidates (fglo=1). Writes data/live_ca.json and jobs.html with DIRECT links to each ad. Run: python livejobs.py"""
-import os, re, json, html, datetime, urllib.request
+import os, re, json, html, datetime, urllib.request, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0"}
 MAX_AGE = 45  # days
@@ -64,3 +64,54 @@ page = ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="
         '<script src="site.js" defer></script></body></html>') % (len(rows), today.isoformat(), css, len(rows), today.isoformat(), trs)
 open(os.path.join(HERE, "jobs.html"), "w", encoding="utf-8").write(page)
 print("live Canada LMIA jobs:", len(rows), "approved:", sum(j["lmia"] == "Approved LMIA" for j in rows))
+
+
+# ---------------- UK & USA live jobs via Adzuna (only employers on the official sponsor lists) ----------------
+AID, AKEY = os.environ.get("ADZUNA_APP_ID", ""), os.environ.get("ADZUNA_APP_KEY", "")
+import gzip as _gz
+
+
+def _norm(n):
+    n = re.sub(r"[^a-z0-9 ]", " ", (n or "").lower())
+    n = re.sub(r"\b(limited|ltd|inc|llc|llp|plc|corp|corporation|co|company|group|uk|the|lp)\b", " ", n)
+    return re.sub(r"\s+", " ", n).strip()
+
+
+def _sponsors(country):
+    d = json.load(open(os.path.join(HERE, "data", country.lower() + ".json"), encoding="utf-8"))
+    return {_norm(r[0]) for r in d["r"] if len(_norm(r[0])) >= 4}
+
+
+QUERIES = ["care assistant", "support worker", "healthcare assistant", "nurse", "chef", "cook", "kitchen", "housekeeping", "hotel",
+           "warehouse", "driver", "welder", "electrician", "carpenter", "mechanic", "farm", "butcher", "cleaner", "senior care", "software engineer"]
+if AID and AKEY:
+    for cc, country, minjobs in (("gb", "UK", 0), ("us", "USA", 0)):
+        try:
+            spons = _sponsors(country)
+        except Exception as e:
+            print("no sponsor data", country, e); continue
+        found = {}
+        for q in QUERIES:
+            for pg in (1, 2):
+                u = "https://api.adzuna.com/v1/api/jobs/%s/search/%d?app_id=%s&app_key=%s&results_per_page=50&max_days_old=21&what=%s&content-type=application/json" % (
+                    cc, pg, AID, AKEY, urllib.parse.quote(q))
+                try:
+                    res = json.loads(get(u)).get("results", [])
+                except Exception as e:
+                    print("adzuna fail", cc, q, e); break
+                for j in res:
+                    emp = (j.get("company") or {}).get("display_name", "")
+                    if _norm(emp) not in spons: continue
+                    jid = str(j.get("id"))
+                    sal = ""
+                    if j.get("salary_min"):
+                        sal = ("£" if cc == "gb" else "$") + "{:,.0f}".format(j["salary_min"]) + ((" – {:,.0f}".format(j["salary_max"])) if j.get("salary_max") and j["salary_max"] != j["salary_min"] else "")
+                    found[jid] = {"id": jid, "title": clean(j.get("title")), "employer": emp, "place": (j.get("location") or {}).get("display_name", ""),
+                                  "salary": sal, "date": (j.get("created") or "")[:10], "lmia": "Licensed sponsor" if cc == "gb" else "H-1B sponsor",
+                                  "url": j.get("redirect_url")}
+                if len(res) < 50: break
+        rows2 = sorted(found.values(), key=lambda x: x["date"], reverse=True)[:400]
+        json.dump(rows2, open(os.path.join(HERE, "data", "live_%s.json" % cc), "w", encoding="utf-8"), ensure_ascii=False)
+        print("live", country, "jobs from sponsors:", len(rows2))
+else:
+    print("Adzuna keys not set - UK/USA live jobs skipped")
