@@ -45,6 +45,37 @@ for f in sorted(glob.glob(os.path.join(HERE, "lmia", "*.xlsx")), reverse=True):
         seen.add(key)
         rows.append(["Canada", name, (col("address").split(",")[0].strip().title() + ", " + col("province").strip()).strip(", "), occ, "LMIA approved " + tag])
 
+# USA: USCIS H-1B Employer Data Hub (approved H-1B petitions by employer)
+NAICS = {"11":"Agriculture","21":"Mining, oil & gas","22":"Utilities","23":"Construction","31":"Manufacturing","32":"Manufacturing","33":"Manufacturing","42":"Wholesale trade","44":"Retail","45":"Retail","48":"Transport & logistics","49":"Transport & logistics","51":"Information & IT","52":"Finance & insurance","53":"Real estate","54":"Professional, scientific & technical","55":"Management of companies","56":"Admin & support services","61":"Education","62":"Health care & social assistance","71":"Arts & recreation","72":"Hotels & food services","81":"Other services","92":"Public administration"}
+try:
+    page = get("https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub/h-1b-employer-data-hub-files").decode("utf-8", "replace")
+    files = sorted(set(re.findall(r'/sites/default/files/document/data/h1b_datahubexport-(20\d\d)\.csv', page)))
+    fy = files[-1]
+    data = get("https://www.uscis.gov/sites/default/files/document/data/h1b_datahubexport-%s.csv" % fy).decode("utf-8-sig", "replace")
+    os.makedirs(os.path.join(HERE, "usdata"), exist_ok=True)
+except Exception as e:
+    fy, data = None, None
+    print("USCIS download failed:", e)
+if not data:
+    loc = sorted(glob.glob(os.path.join(HERE, "usdata", "h1b_datahubexport-*.csv")))
+    if loc:
+        fy = re.search(r"(20\d\d)", os.path.basename(loc[-1])).group(1)
+        data = open(loc[-1], encoding="utf-8-sig", errors="replace").read()
+        print("USA: using local file", os.path.basename(loc[-1]))
+if data:
+    agg = {}
+    for r in csv.DictReader(io.StringIO(data)):
+        name = (r.get("Employer") or "").strip()
+        appr = int(r.get("Initial Approval") or 0) + int(r.get("Continuing Approval") or 0)
+        if not name or appr <= 0: continue
+        town = ("%s, %s" % ((r.get("City") or "").strip().title(), (r.get("State") or "").strip())).strip(", ")
+        k = (name.upper(), town)
+        if k not in agg: agg[k] = [name.title() if name.isupper() else name, town, NAICS.get(str(r.get("NAICS") or "")[:2], "Other"), 0]
+        agg[k][3] += appr
+    for n, t, ind, a in agg.values():
+        rows.append(["USA", n, t, "H-1B – " + ind, "H-1B approved FY%s (%d)" % (fy, a)])
+    print("USA", len(agg))
+
 import html, collections, datetime, gzip
 SITE = "https://visasponsorsearch.com"
 TODAY = datetime.date.today().isoformat()
@@ -61,7 +92,7 @@ rows = [[c, n, t, "; ".join(j[:6]), s[0] if c == "UK" else (s[0] + (" +%d more" 
 
 # compact per-country search files: dictionaries for town/job/status, rows = [name, ti, ji, si]
 os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
-for country in ("UK", "Canada"):
+for country in ("UK", "Canada", "USA"):
     sub = [r for r in rows if r[0] == country]
     T, J, S = {}, {}, {}
     ix = lambda d, v: d.setdefault(v, len(d))
@@ -76,7 +107,7 @@ if os.path.exists(os.path.join(HERE, "data.json")): os.remove(os.path.join(HERE,
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60]
 CSS = open(os.path.join(HERE, "index.html"), encoding="utf-8").read().split("<style>")[1].split("</style>")[0]
 pages = []
-for country in ("UK", "Canada"):
+for country in ("UK", "Canada", "USA"):
     by = collections.defaultdict(list)
     for r in rows:
         if r[0] == country and r[2]: by[r[2]].append(r)
@@ -98,7 +129,7 @@ for country in ("UK", "Canada"):
 # city directory page + sitemap
 links = "".join('<li><a href="%s">%s</a> (%d)</li>' % (p, html.escape(t), n) for p, c, t, n in sorted(pages, key=lambda x: (x[1], -x[3])))
 open(os.path.join(HERE, "cities.html"), "w", encoding="utf-8").write(
-    '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visa sponsors by city – UK and Canada</title>'
+    '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visa sponsors by city – UK, Canada and USA</title>'
     '<style>%s ul{columns:3;font-size:14px}</style></head><body><header><h1>Visa sponsors by city</h1></header><div class="box"><p><a href="index.html">&larr; Search</a></p><ul>%s</ul></div><script src="site.js" defer></script></body></html>' % (CSS, links))
 urls = ["index.html", "cities.html"] + [p for p, *_ in pages]
 open(os.path.join(HERE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, u, TODAY) for u in urls) + "</urlset>")

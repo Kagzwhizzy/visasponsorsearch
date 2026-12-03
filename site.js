@@ -1,7 +1,7 @@
 // Shared site script: email sign-up box, ad slots, analytics. Fill CFG when accounts are approved.
 (function () {
   var CFG = { adsenseClient: "", adsenseSlot: "", cfBeaconToken: "" };
-  var base = location.pathname.split("/").length > 2 && /\/(uk|canada)\//.test(location.pathname) ? "../" : "";
+  var base = location.pathname.split("/").length > 2 && /\/(uk|canada|usa)\//.test(location.pathname) ? "../" : "";
 
   // Cloudflare Web Analytics (visitors by country/page)
   if (CFG.cfBeaconToken) {
@@ -22,7 +22,7 @@
     box.innerHTML = '<form style="background:#eef6f1;border:1px solid #cfe6d8;border-radius:10px;padding:14px;margin:14px 0">' +
       '<b style="font-size:15px">Get new visa sponsors &amp; jobs by email – free</b><div style="font-size:13px;color:#4b5a6b;margin:3px 0 8px">One short email a week. Unsubscribe any time.</div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" required placeholder="Your email" style="flex:1;min-width:180px;padding:10px;border:1px solid #c5d3cc;border-radius:7px;font-size:15px">' +
-      '<select style="padding:10px;border:1px solid #c5d3cc;border-radius:7px"><option>UK</option><option>Canada</option><option>Both</option></select>' +
+      '<select style="padding:10px;border:1px solid #c5d3cc;border-radius:7px"><option>UK</option><option>Canada</option><option>USA</option><option>All</option></select>' +
       '<button style="padding:10px 16px;border:0;border-radius:7px;background:#1d7a46;color:#fff;font-weight:700;cursor:pointer">Subscribe</button></div><div class="msg" style="font-size:13px;margin-top:6px"></div></form>';
     var f = box.querySelector("form");
     f.onsubmit = function (e) {
