@@ -1,4 +1,4 @@
-﻿"""Visa Sponsor Search - prototype builder. Downloads UK sponsor register + uses Canada LMIA xlsx files,
+"""Visa Sponsor Search - prototype builder. Downloads UK sponsor register + uses Canada LMIA xlsx files,
 writes data.json and index.html into this folder. Run: python build.py"""
 import os, re, csv, io, json, glob, urllib.request
 import openpyxl
@@ -91,15 +91,15 @@ for country in ("UK", "Canada"):
             '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="Full list of %d employers in %s allowed to sponsor foreign workers, from official %s government data. Updated %s.">'
             '<link rel="canonical" href="%s/%s"><style>%s</style></head><body><header><h1>Visa sponsors in %s</h1><p>%d employers, official %s data, updated %s</p></header>'
-            '<div class="box"><p><a href="../index.html">&larr; Search all employers</a></p><table><thead><tr><th>Employer</th><th>Route / Jobs</th><th>Status</th></tr></thead><tbody>%s</tbody></table></div>'
-            '<footer>Being on this list means the employer is licensed or recently approved to hire foreign workers; it is not a job offer. We never charge for jobs or visas.</footer></body></html>'
+            '<div class="box"><p><a href="../index.html">&larr; Search all employers</a></p><div class="signup"></div><div class="ad"></div><table><thead><tr><th>Employer</th><th>Route / Jobs</th><th>Status</th></tr></thead><tbody>%s</tbody></table></div>'
+            '<footer>Being on this list means the employer is licensed or recently approved to hire foreign workers; it is not a job offer. We never charge for jobs or visas. <a href="../cv.html">Build your CV for these jobs</a>.</footer><script src="../site.js" defer></script></body></html>'
             % (e(title), len(rs), e(town), country, TODAY, SITE, path, CSS, e(town), len(rs), country, TODAY, trs))
 
 # city directory page + sitemap
 links = "".join('<li><a href="%s">%s</a> (%d)</li>' % (p, html.escape(t), n) for p, c, t, n in sorted(pages, key=lambda x: (x[1], -x[3])))
 open(os.path.join(HERE, "cities.html"), "w", encoding="utf-8").write(
     '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visa sponsors by city – UK and Canada</title>'
-    '<style>%s ul{columns:3;font-size:14px}</style></head><body><header><h1>Visa sponsors by city</h1></header><div class="box"><p><a href="index.html">&larr; Search</a></p><ul>%s</ul></div></body></html>' % (CSS, links))
+    '<style>%s ul{columns:3;font-size:14px}</style></head><body><header><h1>Visa sponsors by city</h1></header><div class="box"><p><a href="index.html">&larr; Search</a></p><ul>%s</ul></div><script src="site.js" defer></script></body></html>' % (CSS, links))
 urls = ["index.html", "cities.html"] + [p for p, *_ in pages]
 open(os.path.join(HERE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, u, TODAY) for u in urls) + "</urlset>")
 print("city pages:", len(pages), "total rows after merge:", len(rows))

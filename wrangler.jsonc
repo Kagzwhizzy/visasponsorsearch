@@ -1,6 +1,9 @@
 ﻿{
   "name": "visasponsorsearch",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-29",
   "observability": { "enabled": true },
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  "kv_namespaces": [ { "binding": "VSS", "id": "96237519215e403690c597a828c653ee" } ],
+  "vars": { "PAYPAL_CLIENT_ID": "BAAWshIVzzB2i1cSZt456Je7yhgk516eQRXl-TkJQ0Edd4NV2zAyXPCS2S0HMuftsnX0b1FuUg9AN6eo1g" }
 }

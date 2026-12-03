@@ -1,6 +1,6 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Visa Sponsor Search â€“ find employers that sponsor work visas (UK, Canada)</title>
+<title>Visa Sponsor Search – find employers that sponsor work visas (UK, Canada)</title>
 <meta name="description" content="Free search of employers licensed to sponsor work visas, from official government data: UK Register of Licensed Sponsors and Canada LMIA-approved employers.">
 <style>
 body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f6f8fb;color:#1c2433}
@@ -13,25 +13,26 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;b
 th{background:#f0f4f8}td:nth-child(4),td:nth-child(5){white-space:nowrap}.tag{font-size:12px;padding:2px 7px;border-radius:10px;background:#e6f2ea;color:#1d6b3a;white-space:nowrap}
 .UK{background:#e8eefc;color:#22408f}footer{max-width:980px;margin:18px auto 40px;font-size:13px;color:#5a6577;padding:0 16px}
 </style></head><body>
-<header><h1>Visa Sponsor Search</h1><p>Find employers that are officially allowed to sponsor foreign workers â€“ free, from government data.</p></header>
+<header><h1>Visa Sponsor Search</h1><p>Find employers that are officially allowed to sponsor foreign workers – free, from government data.</p></header>
 <div class="box">
  <div class="row"><input id="q" placeholder="Company, city or job (e.g. hotel, Toronto, care, farm)" autofocus>
  <select id="c"><option>UK</option><option>Canada</option></select></div>
  <p style="margin:8px 2px 0;font-size:14px"><a href="cities.html">Browse visa sponsors by city &rarr;</a> &nbsp;|&nbsp; <a href="cv.html"><b>Build your CV for these jobs &rarr;</b></a></p>
- <div id="n">Loading dataâ€¦</div>
+ <div class="signup"></div><div class="ad"></div>
+ <div id="n">Loading data…</div>
  <table><thead><tr><th>Country</th><th>Employer</th><th>Town / Province</th><th>Route / Job</th><th>Status</th></tr></thead><tbody id="t"></tbody></table>
 </div>
-<footer><p style="font-size:14px"><a href="index.html">Search</a> Â· <a href="cities.html">By city</a> Â· <a href="cv.html"><b>CV Builder</b></a> · <a href="guide.html">Avoid visa scams</a> Â· <a href="about.html">About</a> Â· <a href="privacy.html">Privacy</a> Â· <a href="contact.html">Contact</a></p><b>Sources:</b> UK Home Office Register of Licensed Sponsors (Workers); Employment and Social Development Canada â€“ positive LMIA employers lists.
-Being on a list means the employer is allowed or recently approved to hire foreign workers; it is not a job offer. We are not a recruitment agency and never charge for jobs or visas â€“ beware of anyone who does.</footer>
+<footer><p style="font-size:14px"><a href="index.html">Search</a> · <a href="cities.html">By city</a> · <a href="cv.html"><b>CV Builder</b></a> · <a href="guide.html">Avoid visa scams</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; refunds</a> · <a href="contact.html">Contact</a></p><b>Sources:</b> UK Home Office Register of Licensed Sponsors (Workers); Employment and Social Development Canada – positive LMIA employers lists.
+Being on a list means the employer is allowed or recently approved to hire foreign workers; it is not a job offer. We are not a recruitment agency and never charge for jobs or visas – beware of anyone who does.</footer>
 <script>
 let D=[];const q=document.getElementById('q'),c=document.getElementById('c'),t=document.getElementById('t'),n=document.getElementById('n');
 const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
 function run(){const w=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),cc=c.value;let out=[],k=0;
  for(const r of D){if(cc&&r[0]!==cc)continue;const s=(r[1]+' '+r[2]+' '+r[3]).toLowerCase();if(w.every(x=>s.includes(x))){k++;if(out.length<200)out.push(r)}}
- n.textContent=k.toLocaleString()+' employers found'+(k>200?' (showing first 200 â€“ type more to narrow)':'');
+ n.textContent=k.toLocaleString()+' employers found'+(k>200?' (showing first 200 – type more to narrow)':'');
  t.innerHTML=out.map(r=>`<tr><td><span class="tag ${r[0]}">${r[0]}</span></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('')}
-const cache={};function load(){const cc=c.value;n.textContent='Loading '+cc+' dataâ€¦';
+const cache={};function load(){const cc=c.value;n.textContent='Loading '+cc+' data…';
  if(cache[cc]){D=cache[cc];return run()}
  fetch('data/'+cc.toLowerCase()+'.json').then(r=>r.json()).then(j=>{D=cache[cc]=j.r.map(r=>[cc,r[0],j.t[r[1]],j.j[r[2]],j.s[r[3]]]);run()})}
 load();let tm;q.oninput=()=>{clearTimeout(tm);tm=setTimeout(run,150)};c.onchange=load;
-</script></body></html>
+</script><script src="site.js" defer></script></body></html>

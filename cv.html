@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free ATS CV Builder – UK Care Worker, Canada format &amp; ATS CV templates | Visa Sponsor Search</title>
-<meta name="description" content="Build an ATS-friendly CV for jobs with visa sponsorship: ATS Simple, UK Care Worker and Canada-format templates. Live preview, your data stays in your browser.">
+<title>ATS CV Builder &amp; Cover Letter – Care, Hotel, Farm, Construction, Canada &amp; Europass CV templates | Visa Sponsor Search</title>
+<meta name="description" content="Build an ATS-friendly CV and cover letter for jobs with visa sponsorship. Templates: ATS Simple, UK Care Worker, Hotel &amp; Hospitality, Construction &amp; Trades, Canada format, Europass with photo. Pay by M-Pesa, card, PayPal or USDT.">
 <style>
 body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f6f8fb;color:#1c2433}
 header{background:#0f3d5e;color:#fff;padding:22px 16px;text-align:center}header h1{margin:0;font-size:26px}header p{margin:4px 0 0;opacity:.85}
@@ -11,60 +11,131 @@ header{background:#0f3d5e;color:#fff;padding:22px 16px;text-align:center}header 
 .form input,.form textarea,.form select{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:8px;border:1px solid #ccd5e0;border-radius:7px}
 .form textarea{min-height:70px}.hint{font-size:12px;color:#6b7687;font-weight:400}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{font:inherit;padding:10px 14px;border:0;border-radius:8px;cursor:pointer;background:#e7edf4}
-.buy{background:#1d7a46;color:#fff;font-weight:700}
+.buy{background:#1d7a46;color:#fff;font-weight:700}.tabs button.on{background:#0f3d5e;color:#fff}
 .side{flex:1 1 560px;position:sticky;top:10px}
 .paper{background:#fff;width:100%;max-width:794px;min-height:1000px;margin:auto;box-shadow:0 4px 20px #0002;padding:44px 50px;box-sizing:border-box;position:relative;overflow:hidden;font-size:13.5px;line-height:1.45}
 .wm{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(-30deg,transparent 0 110px,rgba(15,61,94,.07) 110px 150px)}
-.wm:after{content:"PREVIEW – visasponsorsearch.com";position:absolute;top:45%;left:-5%;width:110%;text-align:center;transform:rotate(-30deg);font-size:42px;font-weight:800;color:rgba(15,61,94,.13)}
+.wm:after{content:"PREVIEW – Visa Sponsor Search";position:absolute;top:45%;left:-5%;width:110%;text-align:center;transform:rotate(-30deg);font-size:42px;font-weight:800;color:rgba(15,61,94,.13)}
+.paid .wm{display:none}
 .cv h1{margin:0;font-size:26px}.cv .ttl{font-size:15px;margin:2px 0 6px}.cv .ct{font-size:12.5px;color:#444}
 .cv h2{font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #222}
 .cv .job b{display:block}.cv .job i{font-style:normal;color:#555;font-size:12.5px}.cv ul{margin:4px 0 10px;padding-left:18px}
 .t-care h1,.t-care h2{color:#0e6b63}.t-care h2{border-color:#0e6b63}.t-care .hd{border-left:5px solid #0e6b63;padding-left:12px}
 .t-canada h1{font-size:24px}.t-canada h2{border:0;background:#eef2f6;padding:4px 8px}
+.t-hotel h1{font-family:Georgia,serif;color:#7a1f3d}.t-hotel h2{color:#7a1f3d;border-color:#d9b8c3}.t-hotel .hd{text-align:center;border-bottom:2px solid #7a1f3d;padding-bottom:8px}
+.t-build h1{text-transform:uppercase;letter-spacing:.04em}.t-build h2{background:#2b2b2b;color:#f5b400;border:0;padding:4px 8px}.t-build .hd{border-top:6px solid #f5b400;padding-top:8px}
+.t-euro .hd{display:flex;gap:16px;align-items:center}.t-euro h1{color:#003399}.t-euro h2{color:#003399;border-color:#003399}.t-euro img{width:96px;height:120px;object-fit:cover;border:1px solid #ccc}
+.cl{font-size:14px;line-height:1.6}.cl p{margin:0 0 12px}.cl .from{margin-bottom:18px}
 .note{max-width:794px;margin:8px auto;font-size:12.5px;color:#5a6577}
-@media print{body *{visibility:hidden}.paper,.paper *{visibility:visible}.paper{position:absolute;left:0;top:0;box-shadow:none;padding:28px 36px}.wm{display:none}}
-body:not(.paid) .paper{user-select:none}
+#modal{display:none;position:fixed;inset:0;background:#0008;z-index:9;align-items:center;justify-content:center}
+#modal .box{background:#fff;border-radius:12px;max-width:430px;width:92%;padding:18px;max-height:92vh;overflow:auto}
+#modal .opt{display:block;width:100%;margin:8px 0;text-align:left;padding:12px}#modal label{font-size:13px;font-weight:600}
+#modal input,#modal select{width:100%;box-sizing:border-box;padding:9px;border:1px solid #ccd5e0;border-radius:7px;font:inherit;margin:4px 0 8px}
+#pmsg{font-size:13px;color:#a33;min-height:16px}
+@media print{body *{visibility:hidden}.paper.show,.paper.show *{visibility:visible}.paper.show{position:absolute;left:0;top:0;box-shadow:none;padding:28px 36px}.wm{display:none}
+ body:not(.paid) .paper.show *{visibility:hidden!important}body:not(.paid) .paper.show:after{visibility:visible;content:"Download is available after payment – Visa Sponsor Search";position:absolute;top:40px;left:36px;font-size:18px}}
+body:not(.paid) .paper{user-select:none}.paper:not(.show){display:none}
 </style></head><body>
-<header><h1>CV Builder for visa-sponsored jobs</h1><p>Choose a template, fill in the form, see your CV live. Your details stay in your own browser.</p></header>
+<header><h1>CV &amp; Cover Letter Builder for visa-sponsored jobs</h1><p>Choose a template, fill in the form, see it live. Your details stay in your own browser.</p></header>
 <div class="wrap">
 <div class="form" id="f">
  <p style="margin:0 0 4px;font-size:14px"><a href="index.html">&larr; Visa Sponsor Search</a></p>
- <label>Template</label><select id="tpl"><option value="ats">ATS Simple (any job, passes CV robots)</option><option value="care">UK Care Worker</option><option value="canada">Canada format (no photo, no date of birth)</option></select>
+ <div class="btns tabs"><button type="button" id="tabCV" class="on">1. CV</button><button type="button" id="tabCL">2. Cover letter</button></div>
+ <div id="cvFields">
+ <label>Template</label><select id="tpl"><option value="ats">ATS Simple (any job, passes CV robots)</option><option value="care">UK Care Worker</option><option value="hotel">Hotel &amp; Hospitality</option><option value="build">Construction &amp; Trades</option><option value="canada">Canada format (no photo, no date of birth)</option><option value="euro">Europass style with photo (EU)</option></select>
  <div class="btns"><button type="button" id="ex">Fill with an example</button><button type="button" id="clr">Clear</button></div>
  <label>Full name</label><input id="name">
  <label>Job title you want</label><input id="title" placeholder="e.g. Care Assistant">
  <label>Email</label><input id="email"><label>Phone (with country code)</label><input id="phone">
  <label>Location <span class="hint">city, country – say if you need visa sponsorship</span></label><input id="loc">
+ <div id="photoRow"><label>Photo <span class="hint">Europass only – a clear passport-style photo</span></label><input type="file" id="photo" accept="image/*"></div>
  <label>Profile <span class="hint">3–4 lines about you</span></label><textarea id="sum"></textarea>
  <label>Key skills <span class="hint">separate with commas</span></label><textarea id="skills"></textarea>
  <label>Work experience <span class="hint">first line: Job title | Employer, City | Dates. Next lines: what you did. Blank line between jobs.</span></label><textarea id="exp" style="min-height:160px"></textarea>
  <label>Education <span class="hint">one per line</span></label><textarea id="edu"></textarea>
- <label>Certificates & training <span class="hint">one per line</span></label><textarea id="cert"></textarea>
+ <label>Certificates &amp; training <span class="hint">one per line</span></label><textarea id="cert"></textarea>
  <label>Languages</label><input id="lang">
- <div class="btns"><button type="button" class="buy" id="buy">Download PDF – $4</button></div>
- <p class="hint">Payment by M-Pesa, card, PayPal or USDT is opening soon. You can build and preview your CV free now; it is saved in this browser.</p>
+ </div>
+ <div id="clFields" style="display:none">
+ <label>Employer name</label><input id="clEmp" placeholder="e.g. Sunrise Care Home">
+ <label>Job you are applying for</label><input id="clJob" placeholder="e.g. Care Assistant">
+ <label>Where you saw the job</label><input id="clSrc" placeholder="e.g. your website / Indeed / Job Bank">
+ <div class="btns"><button type="button" id="clGen">Write it for me (from my CV)</button></div>
+ <label>Letter <span class="hint">edit freely</span></label><textarea id="clBody" style="min-height:260px"></textarea>
+ </div>
+ <div class="btns"><button type="button" class="buy" id="buy">Download PDF</button></div>
+ <p class="hint" id="state">Build and preview free. Download from KSh 500 / $4 – M-Pesa, card, PayPal or USDT.</p>
+ <div class="signup"></div>
 </div>
-<div class="side"><div class="paper"><div class="cv" id="cv"></div><div class="wm"></div></div>
-<p class="note">Tips: keep one column and plain headings for ATS; Canada CVs leave out photo, age and marital status; UK care employers look for Care Certificate, moving &amp; handling and first aid.</p></div>
+<div class="side"><div class="paper show" id="pCV"><div class="cv" id="cv"></div><div class="wm"></div></div>
+<div class="paper" id="pCL"><div class="cl" id="cl"></div><div class="wm"></div></div>
+<p class="note">Tips: keep one column and plain headings for ATS; Canada CVs leave out photo, age and marital status; UK care employers look for Care Certificate, moving &amp; handling and first aid. To save as PDF choose "Save as PDF" in the print window.</p><div class="ad"></div></div>
 </div>
+<div id="modal"><div class="box">
+ <h3 style="margin:0 0 8px">Download your PDF</h3>
+ <label>Choose</label><select id="prod"><option value="cv">CV download – KSh 500 / $4</option><option value="cvcl">CV + cover letter – KSh 800 / $6</option></select>
+ <label>Email for your receipt</label><input id="payEmail" type="email" placeholder="you@email.com">
+ <button class="opt buy" id="payMpesa">M-Pesa or Visa/Mastercard (KSh)</button>
+ <button class="opt" id="payPP">PayPal or card in USD</button><div id="ppBox"></div>
+ <button class="opt" id="payNP">USDT (TRC20) crypto</button>
+ <div id="pmsg"></div>
+ <p class="hint">Secure checkout by Paystack, PayPal or NOWPayments. We never see your card or M-Pesa PIN. Your download unlocks automatically after payment and stays unlocked in this browser for 60 days. Problems? See <a href="terms.html">Terms &amp; refunds</a>.</p>
+ <button id="mClose">Close</button>
+</div></div>
+<footer style="max-width:980px;margin:18px auto 40px;font-size:13px;color:#5a6577;padding:0 16px"><a href="index.html">Search</a> · <a href="cities.html">By city</a> · <a href="guide.html">Avoid visa scams</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; refunds</a> · <a href="contact.html">Contact</a></footer>
+<script src="https://www.paypal.com/sdk/js?client-id=BAAWshIVzzB2i1cSZt456Je7yhgk516eQRXl-TkJQ0Edd4NV2zAyXPCS2S0HMuftsnX0b1FuUg9AN6eo1g&currency=USD&components=buttons" defer></script>
 <script>
-const F=['name','title','email','phone','loc','sum','skills','exp','edu','cert','lang'],$=i=>document.getElementById(i);
+const F=['name','title','email','phone','loc','sum','skills','exp','edu','cert','lang','clEmp','clJob','clSrc','clBody'],$=i=>document.getElementById(i);
 const E={ats:{name:'Amina Otieno',title:'Warehouse Operative',email:'amina.otieno@email.com',phone:'+254 700 000 000',loc:'Nairobi, Kenya – open to relocation (requires visa sponsorship)',sum:'Reliable warehouse operative with 3 years of picking, packing and stock control experience. Fast, accurate and safety-focused, used to targets and shift work.',skills:'Order picking, Packing, Stock counts, Forklift (counterbalance), Health & safety, Teamwork, Shift work',exp:'Warehouse Operative | FreshPack Ltd, Nairobi | 2023 – Present\nPicked and packed 250+ orders per shift with 99% accuracy\nLoaded and unloaded deliveries and kept stock records up to date\n\nStore Assistant | City Supermarket, Nairobi | 2021 – 2023\nReceived deliveries, rotated stock and served customers',edu:'KCSE – Moi Secondary School, 2020',cert:'Forklift operator certificate, 2023\nFirst aid, 2022',lang:'English (fluent), Swahili (native)'},
 care:{name:'Grace Wanjiru',title:'Care Assistant',email:'grace.wanjiru@email.com',phone:'+254 700 000 000',loc:'Nairobi, Kenya – seeking Health and Care Worker visa sponsorship',sum:'Kind and patient care assistant with 2 years of experience supporting elderly residents with personal care, meals and mobility. Committed to dignity, safety and person-centred care.',skills:'Personal care, Moving and handling, Dementia awareness, Medication prompting, Care plans and record keeping, Infection control, Communication',exp:'Care Assistant | Sunrise Care Home, Nairobi | 2023 – Present\nSupported 12 elderly residents with washing, dressing, meals and mobility\nRecorded care notes accurately and reported changes to the nurse in charge\n\nHome Carer | Private family, Nairobi | 2022 – 2023\nCared for an elderly client with dementia, including meals and companionship',edu:'Certificate in Caregiving – Nairobi Care Institute, 2022\nKCSE – 2019',cert:'Care Certificate standards (15), 2023\nMoving and handling, 2023\nBasic life support / first aid, 2023',lang:'English (fluent, IELTS 6.0), Swahili (native)'},
-canada:{name:'Peter Mwangi',title:'Farm Worker',email:'peter.mwangi@email.com',phone:'+254 700 000 000',loc:'Nairobi, Kenya – available for LMIA work permit',sum:'Hard-working farm worker with 4 years of greenhouse and field experience: planting, harvesting, irrigation and machinery care. Comfortable with long days, heavy lifting and all weather.',skills:'Harvesting, Greenhouse work, Irrigation, Tractor operation, Livestock feeding, Pesticide safety, Teamwork',exp:'Farm Worker | GreenFields Farm, Naivasha | 2022 – Present\nPlanted, pruned and harvested vegetables in 10 greenhouses\nOperated irrigation systems and kept daily harvest records\n\nGeneral Labourer | Highland Dairy, Nyandarua | 2020 – 2022\nFed and milked 40 cows, cleaned barns and maintained equipment',edu:'KCSE – 2019',cert:'Pesticide handling and safety, 2022',lang:'English (fluent), Swahili (native)'}};
+hotel:{name:'Brian Kiprono',title:'Room Attendant / Housekeeper',email:'brian.kiprono@email.com',phone:'+254 700 000 000',loc:'Mombasa, Kenya – available for sponsored hotel work',sum:'Friendly and hard-working hotel housekeeper with 3 years in a busy beach resort. Cleans 14–16 rooms per shift to brand standard and always puts guests first.',skills:'Room cleaning to brand standard, Linen and laundry, Guest service, Minibar and amenities, Chemical safety (COSHH), Lost and found, Teamwork',exp:'Room Attendant | Ocean Breeze Resort, Mombasa | 2022 – Present\nCleaned and prepared 14–16 guest rooms per shift\nReported maintenance issues and restocked amenities\n\nKitchen Porter | Coast Grill Restaurant, Mombasa | 2021 – 2022\nWashed dishes and kept the kitchen clean and safe during busy services',edu:'Certificate in Housekeeping – Kenya Utalii College, 2021\nKCSE – 2019',cert:'Food hygiene level 2, 2022\nFirst aid, 2023',lang:'English (fluent), Swahili (native)'},
+build:{name:'Joseph Mutua',title:'Carpenter / Construction Worker',email:'joseph.mutua@email.com',phone:'+254 700 000 000',loc:'Nairobi, Kenya – available for sponsored construction work',sum:'Skilled carpenter with 5 years on residential and commercial sites: formwork, roofing, doors and fittings. Reads drawings, works safely at height and finishes on time.',skills:'Formwork and shuttering, Roofing, Door and window fitting, Reading drawings, Power and hand tools, Working at height, Site safety',exp:'Carpenter | BuildRight Contractors, Nairobi | 2021 – Present\nBuilt formwork for 6 multi-storey residential blocks\nFitted roofs, doors and kitchen units to specification\n\nGeneral Labourer | Mjengo Construction, Machakos | 2019 – 2021\nMixed concrete, moved materials and supported masons and carpenters',edu:'Artisan Certificate in Carpentry – NITA, 2019',cert:'Working at height, 2022\nSite safety induction, 2021',lang:'English (good), Swahili (native)'},
+canada:{name:'Peter Mwangi',title:'Farm Worker',email:'peter.mwangi@email.com',phone:'+254 700 000 000',loc:'Nairobi, Kenya – available for LMIA work permit',sum:'Hard-working farm worker with 4 years of greenhouse and field experience: planting, harvesting, irrigation and machinery care. Comfortable with long days, heavy lifting and all weather.',skills:'Harvesting, Greenhouse work, Irrigation, Tractor operation, Livestock feeding, Pesticide safety, Teamwork',exp:'Farm Worker | GreenFields Farm, Naivasha | 2022 – Present\nPlanted, pruned and harvested vegetables in 10 greenhouses\nOperated irrigation systems and kept daily harvest records\n\nGeneral Labourer | Highland Dairy, Nyandarua | 2020 – 2022\nFed and milked 40 cows, cleaned barns and maintained equipment',edu:'KCSE – 2019',cert:'Pesticide handling and safety, 2022',lang:'English (fluent), Swahili (native)'},
+euro:{name:'Faith Achieng',title:'Production / Factory Worker',email:'faith.achieng@email.com',phone:'+254 700 000 000',loc:'Kisumu, Kenya – seeking employee card / work permit in the EU',sum:'Careful and fast production worker with 3 years on food-processing lines. Experienced with quality checks, packing and hygiene rules; happy to work shifts.',skills:'Production line work, Quality checks, Packing and labelling, Food hygiene, Machine cleaning, Shift work, Teamwork',exp:'Production Operative | Lake Foods Ltd, Kisumu | 2022 – Present\nWorked on a packing line producing 5,000 units per shift\nChecked weights and labels and recorded quality data\n\nShop Assistant | Mama Mboga Mini-market, Kisumu | 2020 – 2022\nServed customers, stocked shelves and handled cash',edu:'KCSE – 2019',cert:'Food hygiene, 2022',lang:'English (B2), Swahili (native), German (A1 – learning)'}};
 const esc=s=>(s||'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
-function v(i){return $(i).value.trim()}
-function render(){const t=$('tpl').value;let h=`<div class="hd"><h1>${esc(v('name'))||'Your Name'}</h1><div class="ttl">${esc(v('title'))}</div><div class="ct">${[v('email'),v('phone'),v('loc')].filter(Boolean).map(esc).join(' · ')}</div></div>`;
+const v=i=>$(i).value.trim();let photo='';
+function renderCV(){const t=$('tpl').value;$('photoRow').style.display=t==='euro'?'':'none';
+ let head=`<div><h1>${esc(v('name'))||'Your Name'}</h1><div class="ttl">${esc(v('title'))}</div><div class="ct">${[v('email'),v('phone'),v('loc')].filter(Boolean).map(esc).join(' · ')}</div></div>`;
+ let h=`<div class="hd">${t==='euro'&&photo?`<img src="${photo}" alt="">`:''}${head}</div>`;
  if(v('sum'))h+=`<h2>Profile</h2><p>${esc(v('sum'))}</p>`;
  if(v('skills'))h+=`<h2>Key skills</h2><p>${v('skills').split(',').map(s=>esc(s.trim())).filter(Boolean).join(' · ')}</p>`;
  if(v('exp'))h+=`<h2>Work experience</h2>`+v('exp').split(/\n\s*\n/).map(b=>{const L=b.split('\n').map(x=>x.trim()).filter(Boolean),p=(L[0]||'').split('|').map(x=>x.trim());return `<div class="job"><b>${esc(p[0])}${p[1]?' – '+esc(p[1]):''}</b><i>${esc(p[2]||'')}</i>${L.length>1?'<ul>'+L.slice(1).map(x=>'<li>'+esc(x.replace(/^[-•*]\s*/,''))+'</li>').join('')+'</ul>':''}</div>`}).join('');
- for(const[k,n]of[['edu','Education'],['cert',t==='care'?'Training & certificates':'Certificates']])if(v(k))h+=`<h2>${n}</h2><ul>${v(k).split('\n').filter(x=>x.trim()).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>`;
+ for(const[k,n]of[['edu','Education'],['cert','Certificates & training']])if(v(k))h+=`<h2>${n}</h2><ul>${v(k).split('\n').filter(x=>x.trim()).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>`;
  if(v('lang'))h+=`<h2>Languages</h2><p>${esc(v('lang'))}</p>`;
- $('cv').className='cv t-'+t;$('cv').innerHTML=h;const s={tpl:t};F.forEach(i=>s[i]=$(i).value);localStorage.vssCV=JSON.stringify(s)}
-try{const s=JSON.parse(localStorage.vssCV||'{}');if(s.tpl)$('tpl').value=s.tpl;F.forEach(i=>{if(s[i])$(i).value=s[i]})}catch(e){}
-$('f').oninput=$('tpl').onchange=render;
-$('ex').onclick=()=>{const e=E[$('tpl').value];F.forEach(i=>$(i).value=e[i]||'');render()};
-$('clr').onclick=()=>{F.forEach(i=>$(i).value='');render()};
-$('buy').onclick=()=>alert('Payments open very soon (M-Pesa, card, PayPal, USDT). Your CV is saved in this browser – come back to download it.');
-render();
-</script></body></html>
+ $('cv').className='cv t-'+t;$('cv').innerHTML=h}
+function renderCL(){const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ $('cl').innerHTML=`<div class="from"><b>${esc(v('name'))||'Your Name'}</b><br>${[v('loc'),v('phone'),v('email')].filter(Boolean).map(esc).join('<br>')}</div><p>${d}</p><p>${v('clEmp')?esc(v('clEmp')):'Hiring Manager'}</p><p><b>Application for ${esc(v('clJob'))||'the advertised position'}</b></p>`+v('clBody').split(/\n\s*\n/).filter(x=>x.trim()).map(x=>'<p>'+esc(x).replace(/\n/g,'<br>')+'</p>').join('')}
+function render(){renderCV();renderCL();const s={tpl:$('tpl').value,photo};F.forEach(i=>s[i]=$(i).value);try{localStorage.vssCV=JSON.stringify(s)}catch(e){delete s.photo;localStorage.vssCV=JSON.stringify(s)}}
+function genCL(){const job=v('clJob')||v('title')||'this position',emp=v('clEmp')||'your organisation',sk=v('skills').split(',').map(s=>s.trim()).filter(Boolean).slice(0,3).join(', ');
+ $('clBody').value=`Dear Hiring Manager,\n\nI am writing to apply for the ${job} position at ${emp}${v('clSrc')?', which I saw on '+v('clSrc'):''}. ${v('sum')}\n\nIn my current and previous roles I have built strong skills in ${sk||'my field'}. I am reliable, learn quickly and take pride in doing every task carefully and safely. I would bring the same commitment to your team.\n\nI understand this role may require visa sponsorship. I have my passport and police clearance ready and I am able to start as soon as my work permit is approved.\n\nThank you for considering my application. I would welcome the chance to discuss how I can contribute to ${emp}.\n\nYours sincerely,\n${v('name')}`;render()}
+let view='cv';function show(w){view=w;$('tabCV').classList.toggle('on',w==='cv');$('tabCL').classList.toggle('on',w==='cl');$('cvFields').style.display=w==='cv'?'':'none';$('clFields').style.display=w==='cl'?'':'none';$('pCV').classList.toggle('show',w==='cv');$('pCL').classList.toggle('show',w==='cl');upd()}
+try{const s=JSON.parse(localStorage.vssCV||'{}');if(s.tpl)$('tpl').value=s.tpl;photo=s.photo||'';F.forEach(i=>{if(s[i])$(i).value=s[i]})}catch(e){}
+$('f').oninput=$('tpl').onchange=render;$('tabCV').onclick=()=>show('cv');$('tabCL').onclick=()=>show('cl');$('clGen').onclick=genCL;
+$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=240;c.height=300;const x=c.getContext('2d'),r=Math.max(240/im.width,300/im.height);x.drawImage(im,(240-im.width*r)/2,(300-im.height*r)/2,im.width*r,im.height*r);photo=c.toDataURL('image/jpeg',.85);render()};im.src=URL.createObjectURL(f)};
+$('ex').onclick=()=>{const e=E[$('tpl').value];['name','title','email','phone','loc','sum','skills','exp','edu','cert','lang'].forEach(i=>$(i).value=e[i]||'');render()};
+$('clr').onclick=()=>{F.forEach(i=>$(i).value='');photo='';render()};
+// ---- payments / unlock ----
+let owned=null;
+function upd(){const ok=owned&&(view==='cv'||owned==='cvcl');document.body.classList.toggle('paid',!!ok);
+ $('buy').textContent=ok?'Download PDF (print → Save as PDF)':(owned&&view==='cl'?'Upgrade to unlock cover letter':'Download PDF');
+ $('state').textContent=owned?(owned==='cvcl'?'Unlocked: CV + cover letter. Thank you!':'Unlocked: CV. Cover letter needs the CV + cover letter option.'):'Build and preview free. Download from KSh 500 / $4 – M-Pesa, card, PayPal or USDT.'}
+async function checkTok(){const t=localStorage.vssTok;if(!t)return;try{const d=await (await fetch('/api/check?t='+encodeURIComponent(t))).json();owned=d.product||null}catch(e){}upd()}
+async function poll(order,pp){$('state').textContent='Confirming your payment…';for(let i=0;i<40;i++){try{const d=await (await fetch('/api/status?order='+encodeURIComponent(order)+(pp?'&pp='+encodeURIComponent(pp):''))).json();if(d.paid){localStorage.vssTok=d.token;owned=d.product;upd();$('modal').style.display='none';return true}}catch(e){}await new Promise(r=>setTimeout(r,i<5?2000:5000))}
+ $('state').textContent='Payment not confirmed yet. If you paid, wait a minute and refresh this page. Order: '+order;return false}
+async function start(method){const m=$('pmsg');m.textContent='';const email=$('payEmail').value.trim();
+ if(method==='paystack'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){m.textContent='Please enter your email for the receipt.';return}
+ m.style.color='#335';m.textContent='Starting secure checkout…';
+ const d=await (await fetch('/api/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({product:$('prod').value,method,email})})).json().catch(()=>({error:'Network error, please try again.'}));
+ if(d.error){m.style.color='#a33';m.textContent=d.error;return}
+ localStorage.vssPending=d.order;if(d.url){location.href=d.url;return}
+ m.textContent='Pay with PayPal below:';$('ppBox').innerHTML='';
+ if(!window.paypal){m.textContent='PayPal is loading, please try again in a moment.';return}
+ paypal.Buttons({createOrder:(x,a)=>a.order.create({purchase_units:[{amount:{currency_code:'USD',value:d.amount},custom_id:d.order,description:d.name}]}),
+  onApprove:(x,a)=>a.order.capture().then(r=>poll(d.order,r.id)),onError:()=>{m.textContent='PayPal payment failed. Please try another method.'}}).render('#ppBox')}
+$('buy').onclick=()=>{if(document.body.classList.contains('paid')){render();window.print();return}$('prod').value=view==='cl'?'cvcl':'cv';$('modal').style.display='flex'};
+$('mClose').onclick=()=>$('modal').style.display='none';
+$('payMpesa').onclick=()=>start('paystack');$('payPP').onclick=()=>start('paypal');$('payNP').onclick=()=>start('np');
+const q=new URLSearchParams(location.search);render();checkTok().then(()=>{const o=q.get('order')||q.get('reference');if(o&&!owned)poll(o)});
+</script>
+<script src="site.js" defer></script>
+</body></html>
