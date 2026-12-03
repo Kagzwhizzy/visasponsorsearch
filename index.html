@@ -10,7 +10,7 @@ h1{margin:0 0 6px;font-size:30px}header p{margin:0;opacity:.85}
 .row{display:flex;gap:8px;flex-wrap:wrap}input,select{font-size:16px;padding:11px;border:1px solid #ccd5e0;border-radius:8px}
 input{flex:1;min-width:200px}#n{margin:10px 2px;color:#5a6577;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid #eef1f5;text-align:left}
-th{background:#f0f4f8}td:nth-child(4),td:nth-child(5){white-space:nowrap}.tag{font-size:12px;padding:2px 7px;border-radius:10px;background:#e6f2ea;color:#1d6b3a;white-space:nowrap}
+th{background:#f0f4f8}td:nth-child(5){white-space:nowrap}.jl{font-size:12.5px;white-space:nowrap}.tag{font-size:12px;padding:2px 7px;border-radius:10px;background:#e6f2ea;color:#1d6b3a;white-space:nowrap}
 .UK{background:#e8eefc;color:#22408f}.USA{background:#fdecea;color:#9b1c1c}footer{max-width:980px;margin:18px auto 40px;font-size:13px;color:#5a6577;padding:0 16px}
 </style></head><body>
 <header><h1>Visa Sponsor Search</h1><p>Find employers that are officially allowed to sponsor foreign workers – free, from government data.</p></header>
@@ -20,17 +20,21 @@ th{background:#f0f4f8}td:nth-child(4),td:nth-child(5){white-space:nowrap}.tag{fo
  <p style="margin:8px 2px 0;font-size:14px"><a href="cities.html">Browse visa sponsors by city &rarr;</a> &nbsp;|&nbsp; <a href="cv.html"><b>Build your CV for these jobs &rarr;</b></a></p>
  <div class="signup"></div><div class="ad"></div>
  <div id="n">Loading data…</div>
- <table><thead><tr><th>Country</th><th>Employer</th><th>Town / Province</th><th>Route / Job</th><th>Status</th></tr></thead><tbody id="t"></tbody></table>
+ <table><thead><tr><th>Country</th><th>Employer</th><th>Town / Province</th><th>Route / Job</th><th>Status</th><th>Find jobs</th></tr></thead><tbody id="t"></tbody></table>
 </div>
+<div class="box" style="margin-top:14px"><b>How to apply:</b> 1) Search a job type and city (e.g. "care Leeds"). 2) Click <b>Find jobs</b> to see that employer's open jobs on Indeed, Job Bank, Find a Job or their careers page. 3) Apply directly to the employer and say you need visa sponsorship. Need a CV? <a href="cv.html">Build one here</a>.</div>
 <footer><p style="font-size:14px"><a href="index.html">Search</a> · <a href="cities.html">By city</a> · <a href="cv.html"><b>CV Builder</b></a> · <a href="guide.html">Avoid visa scams</a> · <a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; refunds</a> · <a href="contact.html">Contact</a></p><b>Sources:</b> UK Home Office Register of Licensed Sponsors (Workers); Employment and Social Development Canada – positive LMIA employers lists; USCIS H-1B Employer Data Hub.
 Being on a list means the employer is allowed or recently approved to hire foreign workers; it is not a job offer. We are not a recruitment agency and never charge for jobs or visas – beware of anyone who does.</footer>
 <script>
 let D=[];const q=document.getElementById('q'),c=document.getElementById('c'),t=document.getElementById('t'),n=document.getElementById('n');
 const esc=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const E2=encodeURIComponent;function links(r){const n=r[1].replace(/\b(limited|ltd|inc|llc|corp|corporation|plc|lp|llp)\.?$/i,'').trim(),t=(r[2]||'').split(',')[0],g='https://www.google.com/search?q='+E2('"'+n+'" '+t+' careers jobs');
+ const L=r[0]==='UK'?[['Indeed','https://uk.indeed.com/jobs?q='+E2(n)+'&l='+E2(t)],['Find a job','https://findajob.dwp.gov.uk/search?q='+E2(n)]]:r[0]==='Canada'?[['Job Bank','https://www.jobbank.gc.ca/jobsearch/jobsearch?searchstring='+E2(n)],['Indeed','https://ca.indeed.com/jobs?q='+E2(n)+'&l='+E2(t)]]:[['Indeed','https://www.indeed.com/jobs?q='+E2(n)+'&l='+E2(t)],['LinkedIn','https://www.linkedin.com/jobs/search/?keywords='+E2(n)]];
+ L.push(['Careers page',g]);return L.map(([a,u])=>`<a href="${u}" target="_blank" rel="nofollow noopener">${a}</a>`).join(' · ')}
 function run(){const w=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),cc=c.value;let out=[],k=0;
  for(const r of D){if(cc&&r[0]!==cc)continue;const s=(r[1]+' '+r[2]+' '+r[3]).toLowerCase();if(w.every(x=>s.includes(x))){k++;if(out.length<200)out.push(r)}}
  n.textContent=k.toLocaleString()+' employers found'+(k>200?' (showing first 200 – type more to narrow)':'');
- t.innerHTML=out.map(r=>`<tr><td><span class="tag ${r[0]}">${r[0]}</span></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('')}
+ t.innerHTML=out.map(r=>`<tr><td><span class="tag ${r[0]}">${r[0]}</span></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td class="jl">${links(r)}</td></tr>`).join('')}
 const cache={};function load(){const cc=c.value;n.textContent='Loading '+cc+' data…';
  if(cache[cc]){D=cache[cc];return run()}
  fetch('data/'+cc.toLowerCase()+'.json').then(r=>r.json()).then(j=>{D=cache[cc]=j.r.map(r=>[cc,r[0],j.t[r[1]],j.j[r[2]],j.s[r[3]]]);run()})}

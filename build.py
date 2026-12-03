@@ -117,12 +117,20 @@ for country in ("UK", "Canada", "USA"):
         os.makedirs(os.path.join(HERE, country.lower()), exist_ok=True)
         e = html.escape
         title = "%d employers in %s that sponsor work visas (%s, %s)" % (len(rs), town, country, TODAY[:4])
-        trs = "".join("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % (e(r[1]), e(r[3]), e(r[4])) for r in sorted(rs, key=lambda r: r[1].lower()))
+        import urllib.parse as _up
+        def jl(r):
+            n = re.sub(r"\b(limited|ltd|inc|llc|corp|corporation|plc|lp|llp)\.?$", "", r[1], flags=re.I).strip(); t = r[2].split(",")[0]; q = _up.quote
+            L = [("Indeed", "https://uk.indeed.com/jobs?q=%s&l=%s" % (q(n), q(t))), ("Find a job", "https://findajob.dwp.gov.uk/search?q=" + q(n))] if country == "UK" else \
+                [("Job Bank", "https://www.jobbank.gc.ca/jobsearch/jobsearch?searchstring=" + q(n)), ("Indeed", "https://ca.indeed.com/jobs?q=%s&l=%s" % (q(n), q(t)))] if country == "Canada" else \
+                [("Indeed", "https://www.indeed.com/jobs?q=%s&l=%s" % (q(n), q(t))), ("LinkedIn", "https://www.linkedin.com/jobs/search/?keywords=" + q(n))]
+            L.append(("Careers page", "https://www.google.com/search?q=" + q('"%s" %s careers jobs' % (n, t))))
+            return " · ".join('<a href="%s" target="_blank" rel="nofollow noopener">%s</a>' % (e(u), a) for a, u in L)
+        trs = "".join("<tr><td>%s</td><td>%s</td><td>%s</td><td style=\"font-size:12.5px;white-space:nowrap\">%s</td></tr>" % (e(r[1]), e(r[3]), e(r[4]), jl(r)) for r in sorted(rs, key=lambda r: r[1].lower()))
         open(os.path.join(HERE, path), "w", encoding="utf-8").write(
             '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="Full list of %d employers in %s allowed to sponsor foreign workers, from official %s government data. Updated %s.">'
             '<link rel="canonical" href="%s/%s"><style>%s</style></head><body><header><h1>Visa sponsors in %s</h1><p>%d employers, official %s data, updated %s</p></header>'
-            '<div class="box"><p><a href="../index.html">&larr; Search all employers</a></p><div class="signup"></div><div class="ad"></div><table><thead><tr><th>Employer</th><th>Route / Jobs</th><th>Status</th></tr></thead><tbody>%s</tbody></table></div>'
+            '<div class="box"><p><a href="../index.html">&larr; Search all employers</a></p><div class="signup"></div><div class="ad"></div><table><thead><tr><th>Employer</th><th>Route / Jobs</th><th>Status</th><th>Find jobs</th></tr></thead><tbody>%s</tbody></table></div>'
             '<footer>Being on this list means the employer is licensed or recently approved to hire foreign workers; it is not a job offer. We never charge for jobs or visas. <a href="../cv.html">Build your CV for these jobs</a>.</footer><script src="../site.js" defer></script></body></html>'
             % (e(title), len(rs), e(town), country, TODAY, SITE, path, CSS, e(town), len(rs), country, TODAY, trs))
 
