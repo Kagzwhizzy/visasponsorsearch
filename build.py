@@ -130,8 +130,8 @@ for country in ("UK", "Canada", "USA"):
             '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title><meta name="description" content="Full list of %d employers in %s allowed to sponsor foreign workers, from official %s government data. Updated %s.">'
             '<link rel="canonical" href="%s/%s"><style>%s</style></head><body><header><h1>Visa sponsors in %s</h1><p>%d employers, official %s data, updated %s</p></header>'
-            '<div class="box"><p><a href="../index.html">&larr; Search all employers</a></p><div class="signup"></div><div class="ad"></div><table><thead><tr><th>Employer</th><th>Route / Jobs</th><th>Status</th><th>Find jobs</th></tr></thead><tbody>%s</tbody></table></div>'
-            '<footer>Being on this list means the employer is licensed or recently approved to hire foreign workers; it is not a job offer. We never charge for jobs or visas. <a href="../cv.html">Build your CV for these jobs</a>.</footer><script src="../site.js" defer></script></body></html>'
+            '<div class="box"><p><a href="../index.html">&larr; Search all employers</a></p><div class="signup"></div><div class="ad"></div><table><thead><tr><th>Employer</th><th>Route / Jobs</th><th>Status</th><th>Search their jobs</th></tr></thead><tbody>%s</tbody></table></div>'
+            '<footer>Being on this list means the employer is licensed or recently approved to hire foreign workers; it is not a job offer or proof they are hiring now; the links search job sites for their current openings. We never charge for jobs or visas. <a href="../cv.html">Build your CV for these jobs</a>.</footer><script src="../site.js" defer></script></body></html>'
             % (e(title), len(rs), e(town), country, TODAY, SITE, path, CSS, e(town), len(rs), country, TODAY, trs))
 
 # city directory page + sitemap
