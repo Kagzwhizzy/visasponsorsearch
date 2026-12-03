@@ -139,7 +139,7 @@ links = "".join('<li><a href="%s">%s</a> (%d)</li>' % (p, html.escape(t), n) for
 open(os.path.join(HERE, "cities.html"), "w", encoding="utf-8").write(
     '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Visa sponsors by city – UK, Canada and USA</title>'
     '<style>%s ul{columns:3;font-size:14px}</style></head><body><header><h1>Visa sponsors by city</h1></header><div class="box"><p><a href="index.html">&larr; Search</a></p><ul>%s</ul></div><script src="site.js" defer></script></body></html>' % (CSS, links))
-urls = ["index.html", "cities.html"] + [p for p, *_ in pages]
+urls = ["index.html", "jobs.html", "cv.html", "cities.html"] + [p for p, *_ in pages]
 open(os.path.join(HERE, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join("<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>" % (SITE, u, TODAY) for u in urls) + "</urlset>")
 print("city pages:", len(pages), "total rows after merge:", len(rows))
 
