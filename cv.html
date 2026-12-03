@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free ATS CV Builder – UK Care Worker, Canada format &amp; ATS CV templates | Visa Sponsor Search</title>
+<meta name="description" content="Build an ATS-friendly CV for jobs with visa sponsorship: ATS Simple, UK Care Worker and Canada-format templates. Live preview, your data stays in your browser.">
+<style>
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f6f8fb;color:#1c2433}
+header{background:#0f3d5e;color:#fff;padding:22px 16px;text-align:center}header h1{margin:0;font-size:26px}header p{margin:4px 0 0;opacity:.85}
+.wrap{display:flex;gap:18px;max-width:1250px;margin:16px auto;padding:0 12px;align-items:flex-start;flex-wrap:wrap}
+.form{flex:1 1 380px;background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 12px #0001}
+.form label{display:block;font-size:13px;font-weight:600;margin:10px 0 3px}
+.form input,.form textarea,.form select{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:8px;border:1px solid #ccd5e0;border-radius:7px}
+.form textarea{min-height:70px}.hint{font-size:12px;color:#6b7687;font-weight:400}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}button{font:inherit;padding:10px 14px;border:0;border-radius:8px;cursor:pointer;background:#e7edf4}
+.buy{background:#1d7a46;color:#fff;font-weight:700}
+.side{flex:1 1 560px;position:sticky;top:10px}
+.paper{background:#fff;width:100%;max-width:794px;min-height:1000px;margin:auto;box-shadow:0 4px 20px #0002;padding:44px 50px;box-sizing:border-box;position:relative;overflow:hidden;font-size:13.5px;line-height:1.45}
+.wm{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(-30deg,transparent 0 110px,rgba(15,61,94,.07) 110px 150px)}
+.wm:after{content:"PREVIEW – visasponsorsearch.com";position:absolute;top:45%;left:-5%;width:110%;text-align:center;transform:rotate(-30deg);font-size:42px;font-weight:800;color:rgba(15,61,94,.13)}
+.cv h1{margin:0;font-size:26px}.cv .ttl{font-size:15px;margin:2px 0 6px}.cv .ct{font-size:12.5px;color:#444}
+.cv h2{font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #222}
+.cv .job b{display:block}.cv .job i{font-style:normal;color:#555;font-size:12.5px}.cv ul{margin:4px 0 10px;padding-left:18px}
+.t-care h1,.t-care h2{color:#0e6b63}.t-care h2{border-color:#0e6b63}.t-care .hd{border-left:5px solid #0e6b63;padding-left:12px}
+.t-canada h1{font-size:24px}.t-canada h2{border:0;background:#eef2f6;padding:4px 8px}
+.note{max-width:794px;margin:8px auto;font-size:12.5px;color:#5a6577}
+@media print{body *{visibility:hidden}.paper,.paper *{visibility:visible}.paper{position:absolute;left:0;top:0;box-shadow:none;padding:28px 36px}.wm{display:none}}
+body:not(.paid) .paper{user-select:none}
+</style></head><body>
+<header><h1>CV Builder for visa-sponsored jobs</h1><p>Choose a template, fill in the form, see your CV live. Your details stay in your own browser.</p></header>
+<div class="wrap">
+<div class="form" id="f">
+ <p style="margin:0 0 4px;font-size:14px"><a href="index.html">&larr; Visa Sponsor Search</a></p>
+ <label>Template</label><select id="tpl"><option value="ats">ATS Simple (any job, passes CV robots)</option><option value="care">UK Care Worker</option><option value="canada">Canada format (no photo, no date of birth)</option></select>
+ <div class="btns"><button type="button" id="ex">Fill with an example</button><button type="button" id="clr">Clear</button></div>
+ <label>Full name</label><input id="name">
+ <label>Job title you want</label><input id="title" placeholder="e.g. Care Assistant">
+ <label>Email</label><input id="email"><label>Phone (with country code)</label><input id="phone">
+ <label>Location <span class="hint">city, country – say if you need visa sponsorship</span></label><input id="loc">
+ <label>Profile <span class="hint">3–4 lines about you</span></label><textarea id="sum"></textarea>
+ <label>Key skills <span class="hint">separate with commas</span></label><textarea id="skills"></textarea>
+ <label>Work experience <span class="hint">first line: Job title | Employer, City | Dates. Next lines: what you did. Blank line between jobs.</span></label><textarea id="exp" style="min-height:160px"></textarea>
+ <label>Education <span class="hint">one per line</span></label><textarea id="edu"></textarea>
+ <label>Certificates & training <span class="hint">one per line</span></label><textarea id="cert"></textarea>
+ <label>Languages</label><input id="lang">
+ <div class="btns"><button type="button" class="buy" id="buy">Download PDF – $4</button></div>
+ <p class="hint">Payment by M-Pesa, card, PayPal or USDT is opening soon. You can build and preview your CV free now; it is saved in this browser.</p>
+</div>
+<div class="side"><div class="paper"><div class="cv" id="cv"></div><div class="wm"></div></div>
+<p class="note">Tips: keep one column and plain headings for ATS; Canada CVs leave out photo, age and marital status; UK care employers look for Care Certificate, moving &amp; handling and first aid.</p></div>
+</div>
+<script>
+const F=['name','title','email','phone','loc','sum','skills','exp','edu','cert','lang'],$=i=>document.getElementById(i);
+const E={ats:{name:'Amina Otieno',title:'Warehouse Operative',email:'amina.otieno@email.com',phone:'+254 700 000 000',loc:'Nairobi, Kenya – open to relocation (requires visa sponsorship)',sum:'Reliable warehouse operative with 3 years of picking, packing and stock control experience. Fast, accurate and safety-focused, used to targets and shift work.',skills:'Order picking, Packing, Stock counts, Forklift (counterbalance), Health & safety, Teamwork, Shift work',exp:'Warehouse Operative | FreshPack Ltd, Nairobi | 2023 – Present\nPicked and packed 250+ orders per shift with 99% accuracy\nLoaded and unloaded deliveries and kept stock records up to date\n\nStore Assistant | City Supermarket, Nairobi | 2021 – 2023\nReceived deliveries, rotated stock and served customers',edu:'KCSE – Moi Secondary School, 2020',cert:'Forklift operator certificate, 2023\nFirst aid, 2022',lang:'English (fluent), Swahili (native)'},
+care:{name:'Grace Wanjiru',title:'Care Assistant',email:'grace.wanjiru@email.com',phone:'+254 700 000 000',loc:'Nairobi, Kenya – seeking Health and Care Worker visa sponsorship',sum:'Kind and patient care assistant with 2 years of experience supporting elderly residents with personal care, meals and mobility. Committed to dignity, safety and person-centred care.',skills:'Personal care, Moving and handling, Dementia awareness, Medication prompting, Care plans and record keeping, Infection control, Communication',exp:'Care Assistant | Sunrise Care Home, Nairobi | 2023 – Present\nSupported 12 elderly residents with washing, dressing, meals and mobility\nRecorded care notes accurately and reported changes to the nurse in charge\n\nHome Carer | Private family, Nairobi | 2022 – 2023\nCared for an elderly client with dementia, including meals and companionship',edu:'Certificate in Caregiving – Nairobi Care Institute, 2022\nKCSE – 2019',cert:'Care Certificate standards (15), 2023\nMoving and handling, 2023\nBasic life support / first aid, 2023',lang:'English (fluent, IELTS 6.0), Swahili (native)'},
+canada:{name:'Peter Mwangi',title:'Farm Worker',email:'peter.mwangi@email.com',phone:'+254 700 000 000',loc:'Nairobi, Kenya – available for LMIA work permit',sum:'Hard-working farm worker with 4 years of greenhouse and field experience: planting, harvesting, irrigation and machinery care. Comfortable with long days, heavy lifting and all weather.',skills:'Harvesting, Greenhouse work, Irrigation, Tractor operation, Livestock feeding, Pesticide safety, Teamwork',exp:'Farm Worker | GreenFields Farm, Naivasha | 2022 – Present\nPlanted, pruned and harvested vegetables in 10 greenhouses\nOperated irrigation systems and kept daily harvest records\n\nGeneral Labourer | Highland Dairy, Nyandarua | 2020 – 2022\nFed and milked 40 cows, cleaned barns and maintained equipment',edu:'KCSE – 2019',cert:'Pesticide handling and safety, 2022',lang:'English (fluent), Swahili (native)'}};
+const esc=s=>(s||'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+function v(i){return $(i).value.trim()}
+function render(){const t=$('tpl').value;let h=`<div class="hd"><h1>${esc(v('name'))||'Your Name'}</h1><div class="ttl">${esc(v('title'))}</div><div class="ct">${[v('email'),v('phone'),v('loc')].filter(Boolean).map(esc).join(' · ')}</div></div>`;
+ if(v('sum'))h+=`<h2>Profile</h2><p>${esc(v('sum'))}</p>`;
+ if(v('skills'))h+=`<h2>Key skills</h2><p>${v('skills').split(',').map(s=>esc(s.trim())).filter(Boolean).join(' · ')}</p>`;
+ if(v('exp'))h+=`<h2>Work experience</h2>`+v('exp').split(/\n\s*\n/).map(b=>{const L=b.split('\n').map(x=>x.trim()).filter(Boolean),p=(L[0]||'').split('|').map(x=>x.trim());return `<div class="job"><b>${esc(p[0])}${p[1]?' – '+esc(p[1]):''}</b><i>${esc(p[2]||'')}</i>${L.length>1?'<ul>'+L.slice(1).map(x=>'<li>'+esc(x.replace(/^[-•*]\s*/,''))+'</li>').join('')+'</ul>':''}</div>`}).join('');
+ for(const[k,n]of[['edu','Education'],['cert',t==='care'?'Training & certificates':'Certificates']])if(v(k))h+=`<h2>${n}</h2><ul>${v(k).split('\n').filter(x=>x.trim()).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>`;
+ if(v('lang'))h+=`<h2>Languages</h2><p>${esc(v('lang'))}</p>`;
+ $('cv').className='cv t-'+t;$('cv').innerHTML=h;const s={tpl:t};F.forEach(i=>s[i]=$(i).value);localStorage.vssCV=JSON.stringify(s)}
+try{const s=JSON.parse(localStorage.vssCV||'{}');if(s.tpl)$('tpl').value=s.tpl;F.forEach(i=>{if(s[i])$(i).value=s[i]})}catch(e){}
+$('f').oninput=$('tpl').onchange=render;
+$('ex').onclick=()=>{const e=E[$('tpl').value];F.forEach(i=>$(i).value=e[i]||'');render()};
+$('clr').onclick=()=>{F.forEach(i=>$(i).value='');render()};
+$('buy').onclick=()=>alert('Payments open very soon (M-Pesa, card, PayPal, USDT). Your CV is saved in this browser – come back to download it.');
+render();
+</script></body></html>
