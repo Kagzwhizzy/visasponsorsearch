@@ -32,8 +32,10 @@ header{background:#0f3d5e;color:#fff;padding:22px 16px;text-align:center}header 
 #modal .opt{display:block;width:100%;margin:8px 0;text-align:left;padding:12px}#modal label{font-size:13px;font-weight:600}
 #modal input,#modal select{width:100%;box-sizing:border-box;padding:9px;border:1px solid #ccd5e0;border-radius:7px;font:inherit;margin:4px 0 8px}
 #pmsg{font-size:13px;color:#a33;min-height:16px}
-@media print{body *{visibility:hidden}.paper.show,.paper.show *{visibility:visible}.paper.show{position:absolute;left:0;top:0;box-shadow:none;padding:28px 36px}.wm{display:none}
- body:not(.paid) .paper.show *{visibility:hidden!important}body:not(.paid) .paper.show:after{visibility:visible;content:"Download is available after payment – Visa Sponsor Search";position:absolute;top:40px;left:36px;font-size:18px}}
+@media print{@page{margin:12mm}html,body{background:#fff!important}header,footer,#modal,.form,.note,.ad,.signup{display:none!important}
+ .wrap{display:block!important;margin:0!important;padding:0!important;max-width:none!important}.side{position:static!important}
+ .paper.show{box-shadow:none!important;padding:0!important;max-width:none!important;min-height:0!important;overflow:visible!important}.wm{display:none!important}
+ body:not(.paid) .paper.show>*{display:none!important}body:not(.paid) .paper.show:after{content:"Download is available after payment – Visa Sponsor Search";font-size:18px}}
 body:not(.paid) .paper{user-select:none}.paper:not(.show){display:none}
 </style></head><body>
 <header><h1>CV &amp; Cover Letter Builder for visa-sponsored jobs</h1><p>Choose a template, fill in the form, see it live. Your details stay in your own browser.</p></header>
